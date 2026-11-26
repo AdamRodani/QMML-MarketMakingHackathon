@@ -154,6 +154,10 @@ A short has no ceiling on its loss, so this is normally where to be careful. Her
 
 **The result.** The true price came in at **£135.98**, £1.27 from my prediction and well inside its error. The sale made **+£80,935.53**, taking cash to **£180,935.53**.
 
+<p><img src="screenshots/round01_after_settlement.png" alt="Calculator after round 1 settled: cash 180,935.53, back-off off, stock 1 SELL 139 at 718.25, true 135.98 against our 134.71, profit 80,935.53" width="50%"></p>
+
+The calculator's books matched the site: cash of £180,935.53, and back-off still off because stock 1 landed well within its error.
+
 The tape shows several other teams made exactly the same trade, while a few sold only the minimum 10 shares and made about £5,800. After round 1 I was **joint 2nd**.
 
 I stayed out of the market-maker seat, as planned. This round shows why: the market maker took the other side of 40 trades at a price £582 too high.

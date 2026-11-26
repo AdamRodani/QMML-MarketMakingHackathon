@@ -1,6 +1,6 @@
 # QMML Market Making Hackathon
 
-My entry for the QMML Market Making Hackathon (26 November 2026): ten prediction models, a trade-sizing calculator, and a record of every round.
+My entry for the QMML Market Making Hackathon (26 November 2026), which **won 1st place**: ten prediction models, a trade-sizing calculator, and a record of every round.
 
 The plan in one line: work out what each stock is really worth, never become the market maker, and trade hard against the market maker whenever their quote is far from that value.
 
@@ -352,6 +352,8 @@ This was the safest big trade of the day. The bottom of my plausible range, £12
 **Prediction against the truth.** I predicted **£146.70**; the true price was **£153.28**, an error of **4.29%**, comfortably inside the plausible range of £121 to £163.
 
 The true price came in above my prediction, the direction the two borderline extra terms in this dataset would have pushed it. Many teams on the tape bought in size this round, several at the same 2,808 limit, so the mistake was widely spotted. Machine Team took the other side of every one of those trades at £64 a share below the true price. It was the clearest example of the day of why I never wanted the seat.
+
+After round 8 I was **1st**, and I stayed there to the end.
 
 ## Result
 

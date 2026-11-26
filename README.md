@@ -145,6 +145,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 4 | 4 | £35 / £138 | £68.90 / £69.20 | Sell 10 at £68.90 | £69.02 | £68.66 | 0.52% | +£2.40 | £234,249.11 |
 | 5 | 5 | £69 / £276 | £120.50 / £121.50 | Buy 1,927 at £121.50 | £137.78 | £138.48 | 0.51% | +£32,720.46 | £266,969.57 |
 | 6 | 6 | £453 / £1,811 | £699.00 / £700.00 | Buy 357 at £700.00 | £905.70 | £912.30 | 0.72% | +£75,791.10 | £342,760.67 |
+| 7 | 7 | £29 / £117 | £59.00 / £61.00 | Buy 10 at £61.00 | £58.70 | £57.32 | 2.41% | −£36.80 | £342,723.87 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -285,6 +286,35 @@ The calculator flagged one thing: the bottom of my plausible range for stock 6 i
 **Prediction against the truth.** I predicted **£905.70**; the true price was **£912.30**, an error of **0.72%**.
 
 The curve held across the gap. The true price was at the top of the hill, a little above even the top of my plausible range, and nowhere near the £690 the tree models give. Many teams on the tape bought too, mostly 125 to 300 shares. Mine was the largest trade in the part of the tape shown. After round 6 I was still **2nd**.
+
+### Round 7: stock 7, and taking the lead
+
+<p>
+  <img src="screenshots/round07_calculator.png" alt="Calculator page for round 7: market maker quote 59.00 / 61.00, order BUY 10 at 61.00 under the stock 7 rule, matched" width="49%">
+  <img src="screenshots/round07_execution_tape.png" alt="Execution tape for round 7: settled at a true price of 57.32; Risk Without Return bought 10 from Latent Alpha at 61.00" width="40%">
+</p>
+
+**My quote.** I submitted **£29 / £117**, a spread of £88, far too wide to win the seat.
+
+**Their quote.** Latent Alpha made the market at **£59.00 / £61.00**. My price was **£58.70**, just below their bid. Stock 7 is the dirty dataset: 2% of its training prices are 100 times too large, and the noise has fat tails. This market maker had clearly cleaned the data, because their quote was within a pound of mine. There was no real mistake to trade against.
+
+**The trade.** With my price 30p below their bid, the plain rule would have sold a small amount. But stock 7 has its own rule: never go short for a small edge. If the revealed price were one of the 100-times errors, a short would lose about £5,800 a share. So the calculator switched the order to the minimum buy, and I bought **10 shares at £61.00**. Win or lose, this round was never going to move my cash by more than about £100.
+
+**The result.** The true price was **£57.32**. My 10 shares lost **£36.80**, leaving cash at **£342,723.87**.
+
+<p><img src="screenshots/round07_after_settlement.png" alt="Calculator after round 7: cash 342,723.87, back-off off; stock 7 BUY 10 at 61.00, true 57.32 against our 58.70, loss 36.80" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£58.70**; the true price was **£57.32**, an error of **2.41%**, well within this stock's fat-tailed noise.
+
+**How I took first place.** Going into this round, the team in first was **Out of Sample**. They bought too, but **1,290 shares at £61.00**:
+
+<p><img src="screenshots/round07_execution_tape_out_of_sample.png" alt="Execution tape for round 7: Out of Sample bought 1,290 shares from Latent Alpha at 61.00; Point of no return bought 4,098" width="45%"></p>
+
+At £57.32 that trade lost about **£4,750**, against my £36.80, and it was enough to put me in **1st**.
+
+The difference wasn't the direction. It was the size. The market maker's spread was only £2 and their mid was a pound from the answer, so there was no edge to justify a large position, especially on the one stock with a known tail risk. My sizing rule scales the trade by the edge, so a quote this close to my price gives the minimum. Out of Sample put a large stake on a market that was already priced about right, and the noise went against them. Another team, Point of no return, bought 4,098 shares at £61.00 and lost about £15,000 the same way.
+
+This is the strategy working as designed. When the market maker gets it right, trade the minimum, lose almost nothing, and let the teams who bet big on a fair price give their profits back.
 
 ## Result
 

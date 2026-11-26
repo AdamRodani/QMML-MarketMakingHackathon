@@ -5,6 +5,8 @@ My entry for the QMML Market Making Hackathon (26 November 2026): ten prediction
 The plan in one line: work out what each stock is really worth, never become the market maker, and trade hard against the market maker whenever their quote is far from that value.
 
 > **The one rule I never broke: do not be the market maker.** Every round I submitted a deliberately wide quote, a bid at about half my price and an ask at about double it, so it could never be the tightest in the room. That is why my spread was so large. The money comes from trading against whoever does take the seat when they get the price wrong, and losing almost nothing when they get it right.
+>
+> **And the second rule: all or nothing.** I was a very risk-averse trader. When my model was confident the market maker was clearly wrong, I put my entire portfolio into the trade, as much as the game allowed (rounds 1, 2, 5 and 6). When it wasn't, I traded the minimum, buying or selling 10 shares (rounds 3, 4 and 7). I only bet big when I was sure.
 
 ## Contents
 
@@ -50,6 +52,15 @@ Each dataset has a trap that the starter notebook and default models fall into, 
 - An edge of one sizing error or more means the full amount, up to the £250,000 limit.
 
 A simulation of a 70-team room found that full size beats a half-cash cap on every measure, including the bad days, because a buy against a wrong market maker risks so little.
+
+### All or nothing in practice
+
+The sizing rule above almost always lands at one of two extremes:
+
+- **The market maker is clearly wrong** (their quote is more than one sizing error from my price): I put my entire portfolio into the trade, up to the £250,000 limit. Every big round in this hackathon was one of these.
+- **The market maker is about right** (my price is inside their quote, or only just outside it): I trade the minimum, buying or selling 10 shares on the side my price leans. That keeps me out of the site's random 10-share trade and risks a few pounds at most.
+
+I didn't take big positions on a hunch or on a tight market. The cost of that discipline is a few pounds in the quiet rounds. The benefit, as round 7 shows, is never giving back a large profit when a fairly priced market moves the wrong way.
 
 ### Safety rules on top
 

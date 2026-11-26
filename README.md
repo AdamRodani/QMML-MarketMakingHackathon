@@ -137,12 +137,14 @@ python3 solutions/run_all.py                 # rebuild predictions.csv from the 
 
 My team on the site was **Risk Without Return**. Each round below shows the calculator page and the site's execution tape.
 
-| Round | Stock | Market maker's quote | My trade | True price | Profit | Cash after |
-|---|---|---|---|---|---|---|
-| 1 | 1 | £718.25 / £718.26 | Sell 139 at £718.25 | £135.98 | +£80,935.53 | £180,935.53 |
-| 2 | 2 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £111.48 | +£53,323.38 | £234,258.91 |
-| 3 | 3 | £291.00 / £293.00 | Sell 10 at £291.00 | £292.22 | −£12.20 | £234,246.71 |
-| 4 | 4 | £68.90 / £69.20 | Sell 10 at £68.90 | £68.66 | +£2.40 | £234,249.11 |
+| Round | Stock | My quote | Market maker's quote | My trade | My price | True price | Error | Profit | Cash after |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | £67 / £269 | £718.25 / £718.26 | Sell 139 at £718.25 | £134.71 | £135.98 | 0.93% | +£80,935.53 | £180,935.53 |
+| 2 | 2 | £51 / £204 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £101.85 | £111.48 | 8.64% | +£53,323.38 | £234,258.91 |
+| 3 | 3 | £146 / £584 | £291.00 / £293.00 | Sell 10 at £291.00 | £291.95 | £292.22 | 0.09% | −£12.20 | £234,246.71 |
+| 4 | 4 | £35 / £138 | £68.90 / £69.20 | Sell 10 at £68.90 | £69.02 | £68.66 | 0.52% | +£2.40 | £234,249.11 |
+
+**My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
 ### Round 1: stock 1
 
@@ -151,7 +153,9 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
   <img src="screenshots/round01_execution_tape.png" alt="Execution tape for round 1: settled at a true price of 135.98; Risk Without Return sold 139 at 718.25" width="40%">
 </p>
 
-**The quote.** The market maker quoted **£718.25 / £718.26**, a spread of just 1p. They won the seat by being the tightest in the room, but their price was more than five times my prediction of **£134.71**. Stock 1 is the cleanest dataset in the set: a plain linear formula with noise of about £3, and a test row in the middle of the training data. So there was no doubt which side to be on.
+**My quote.** I submitted **£67 / £269**, a spread of £202, far too wide to win the seat.
+
+**Their quote.** The market maker quoted **£718.25 / £718.26**, a spread of just 1p. They won the seat by being the tightest in the room, but their price was more than five times my prediction of **£134.71**. Stock 1 is the cleanest dataset in the set: a plain linear formula with noise of about £3, and a test row in the middle of the training data. So there was no doubt which side to be on.
 
 **The trade.** With my price far below their bid, the rule says sell, and with an edge of about £584 a share (roughly 195 sizing errors), at full size. I sold **139 shares at £718.25**, a sale worth £99,837 and the most my £100,000 allowed. The calculator flagged that the quote was 433% above my price, so I checked it against the screen before typing the order back and getting a Match.
 
@@ -162,6 +166,8 @@ A short has no ceiling on its loss, so this is normally where to be careful. Her
 <p><img src="screenshots/round01_after_settlement.png" alt="Calculator after round 1 settled: cash 180,935.53, back-off off, stock 1 SELL 139 at 718.25, true 135.98 against our 134.71, profit 80,935.53" width="50%"></p>
 
 The calculator's books matched the site: cash of £180,935.53, and back-off still off because stock 1 landed well within its error.
+
+**Prediction against the truth.** I predicted **£134.71**; the true price was **£135.98**, an error of **0.93%**.
 
 The tape shows several other teams made exactly the same trade, while a few sold only the minimum 10 shares and made about £5,800. After round 1 I was **joint 2nd**.
 
@@ -174,13 +180,17 @@ I stayed out of the market-maker seat, as planned. This round shows why: the mar
   <img src="screenshots/round02_execution_tape.png" alt="Execution tape for round 2: settled at a true price of 111.48; Risk Without Return bought 2,101 from Tick Tock Traders at 86.10" width="40%">
 </p>
 
-**The quote.** Tick Tock Traders made the market at **£86.00 / £86.10**, a 10p spread. My price was **£101.85**, with a plausible range of £95 to £102. Stock 2 is the hard one: 140 rows, 100 correlated features, and a test row far outside the training data, where models that spread weight across look-alike features land well short. The market maker's quote looked like one of those.
+**My quote.** I submitted **£51 / £204**, a spread of £153, far too wide to win the seat.
+
+**Their quote.** Tick Tock Traders made the market at **£86.00 / £86.10**, a 10p spread. My price was **£101.85**, with a plausible range of £95 to £102. Stock 2 is the hard one: 140 rows, 100 correlated features, and a test row far outside the training data, where models that spread weight across look-alike features land well short. The market maker's quote looked like one of those.
 
 **The trade.** My price was above their ask, so the rule says buy. The edge was £15.75 a share, about 1.8 sizing errors (stock 2's sizing error is set wide, at 8.6, because the prediction depends on the model holding far outside the data). Anything over one sizing error means full size, so I bought **2,101 shares at £86.10**, worth £180,896 and the most my cash allowed. Even the bottom of the plausible range, £95, was well above their ask. That left the worst plausible case at about −£7,700, against +£33,000 if my price was right.
 
 **The result.** The true price was **£111.48**, higher still than my prediction. The buy made **+£53,323.38**, taking cash to **£234,258.91**.
 
 <p><img src="screenshots/round02_after_settlement.png" alt="Calculator after round 2: cash 234,258.91, back-off off; stock 2 BUY 2,101 at 86.10, true 111.48 against our 101.85, profit 53,323.38" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£101.85**; the true price was **£111.48**, an error of **8.64%**.
 
 My prediction missed by £9.63, about 1.1 sizing errors and just above the top of the plausible range. That is the risk I had flagged on this stock, and why its sizing error was set wider than the model's own. Here the miss went in my favour. Stock 2 is not one of the back-off stocks, so sizes stayed at full strength.
 
@@ -193,7 +203,9 @@ Others on the tape bought too, but mostly 10 to 100 shares; one bought 800. Sizi
   <img src="screenshots/round03_execution_tape.png" alt="Execution tape for round 3: settled at a true price of 292.22; Risk Without Return sold 10 at 291.00" width="40%">
 </p>
 
-**The quote.** For the first time, the market maker got it about right: **£291.00 / £293.00**, with my price of **£291.95** sitting inside their quote. Stock 3 has a curved formula and a decoy feature far outside its range. This market maker had evidently modelled the curve and ignored the decoy.
+**My quote.** I submitted **£146 / £584**, a spread of £438, far too wide to win the seat.
+
+**Their quote.** For the first time, the market maker got it about right: **£291.00 / £293.00**, with my price of **£291.95** sitting inside their quote. Stock 3 has a curved formula and a decoy feature far outside its range. This market maker had evidently modelled the curve and ignored the decoy.
 
 **The trade.** With my price inside their quote there was no edge, so the rule calls for the minimum trade on the side my price leans. £291.95 was just below their mid of £292, so I sold **10 shares at £291.00**. Trading the minimum also avoided the site's random 10-share trade for anyone who doesn't trade, which could have landed on either side. The most at stake was about £69 in the worst plausible case.
 
@@ -201,17 +213,28 @@ Others on the tape bought too, but mostly 10 to 100 shares; one bought 800. Sizi
 
 <p><img src="screenshots/round03_after_settlement.png" alt="Calculator after round 3: cash 234,246.71, back-off off; stock 3 SELL 10 at 291.00, true 292.22 against our 291.95, loss 12.20" width="50%"></p>
 
+**Prediction against the truth.** I predicted **£291.95**; the true price was **£292.22**, an error of **0.09%**.
+
 Stock 3 is one of the three back-off stocks, and it landed well within its error, so sizes stayed at full strength for the rounds ahead. This is the other half of the strategy: when the market maker is right, there is nothing to win, so the job is to lose as little as possible and wait for the next mistake. A team that had tried to make this market would have competed with a sharp quote for a few pence a share. I was still **2nd** after round 3.
 
 ### Round 4: stock 4
 
-<p><img src="screenshots/round04_execution_tape.png" alt="Execution tape for round 4: settled at a true price of 68.66; Risk Without Return sold 10 at 68.90" width="45%"></p>
+<p>
+  <img src="screenshots/round04_calculator.png" alt="Calculator page for round 4: market maker quote 68.90 / 69.20, order SELL 10 at 68.90 with a no-edge warning, matched" width="49%">
+  <img src="screenshots/round04_execution_tape.png" alt="Execution tape for round 4: settled at a true price of 68.66; Risk Without Return sold 10 at 68.90" width="40%">
+</p>
 
-**The quote.** Another market maker who got it about right: trades went through at **£68.90** and **£69.20**, and my price of **£69.02** sat between the two. Stock 4's trap is a column that predicts the price almost perfectly in training but is blank in the test row. This market maker hadn't fallen for it.
+**My quote.** I submitted **£35 / £138**, a spread of £103, far too wide to win the seat.
+
+**Their quote.** Another market maker who got it about right: **£68.90 / £69.20**, a 30p spread, with my price of **£69.02** inside it. Stock 4's trap is a column that predicts the price almost perfectly in training but is blank in the test row. This market maker hadn't fallen for it.
 
 **The trade.** As in round 3, there was no edge, so I made the minimum trade on the side my price leaned. £69.02 was just below their mid, so I sold **10 shares at £68.90**.
 
 **The result.** The true price was **£68.66**, 36p from my prediction and well inside its error. The sale made **+£2.40**, taking cash to **£234,249.11**.
+
+<p><img src="screenshots/round04_after_settlement.png" alt="Calculator after round 4: cash 234,249.11, back-off off; four rounds listed, stock 4 SELL 10 at 68.90, true 68.66 against our 69.02, profit 2.40" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£69.02**; the true price was **£68.66**, an error of **0.52%**.
 
 Stock 4 is the last of the three back-off stocks, and all three (1, 3 and 4) landed within two sizing errors. That confirmed the models were working, so sizes stayed at full strength for the big rounds still to come. Two quiet rounds in a row cost me nothing, and I kept my place.
 

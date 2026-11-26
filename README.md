@@ -157,6 +157,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 5 | 5 | £69 / £276 | £120.50 / £121.50 | Buy 1,927 at £121.50 | £137.78 | £138.48 | 0.51% | +£32,720.46 | £266,969.57 |
 | 6 | 6 | £453 / £1,811 | £699.00 / £700.00 | Buy 357 at £700.00 | £905.70 | £912.30 | 0.72% | +£75,791.10 | £342,760.67 |
 | 7 | 7 | £29 / £117 | £59.00 / £61.00 | Buy 10 at £61.00 | £58.70 | £57.32 | 2.41% | −£36.80 | £342,723.87 |
+| 8 | 8 | £73 / £293 | £88.99 / £89.00 | Buy 2,808 at £89.00 | £146.70 | £153.28 | 4.29% | +£180,498.24 | £523,222.11 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -326,6 +327,31 @@ At £57.32 that trade lost about **£4,750**, against my £36.80, and it was eno
 The difference wasn't the direction. It was the size. The market maker's spread was only £2 and their mid was a pound from the answer, so there was no edge to justify a large position, especially on the one stock with a known tail risk. My sizing rule scales the trade by the edge, so a quote this close to my price gives the minimum. Out of Sample put a large stake on a market that was already priced about right, and the noise went against them. Another team, Point of no return, bought 4,098 shares at £61.00 and lost about £15,000 the same way.
 
 This is the strategy working as designed. When the market maker gets it right, trade the minimum, lose almost nothing, and let the teams who bet big on a fair price give their profits back.
+
+### Round 8: stock 8
+
+<p>
+  <img src="screenshots/round08_calculator.png" alt="Calculator page for round 8: market maker quote 88.99 / 89.00, order BUY 2,808 at 89.00, matched" width="49%">
+  <img src="screenshots/round08_execution_tape.png" alt="Execution tape for round 8: settled at a true price of 153.28; Risk Without Return bought 2,808 from Machine Team at 89.00" width="40%">
+</p>
+
+I went into this round in **1st place**.
+
+**My quote.** I submitted **£73 / £293**, a spread of £220, far too wide to win the seat.
+
+**Their quote.** Machine Team made the market at **£88.99 / £89.00**, a 1p spread. My price was **£146.70**. Stock 8 is the dataset with the missing file: two of the columns that drive the price aren't in the stock 8 files at all, but in a separate file, "Copy of export.csv", matched by row id. On top of that, a product of two columns sits nearly three times beyond anything in training. A model without the extra file, or without the product, lands far too low, and £89 looked like exactly that.
+
+**The trade.** My price was above their ask, so the rule says buy. The edge was £57.70 a share, about 5.2 sizing errors, even with stock 8's sizing error set wide at 11 because of that product term. That is the all-or-nothing case: I bought **2,808 shares at £89.00**, worth £249,912, the most the £250,000 limit allowed.
+
+This was the safest big trade of the day. The bottom of my plausible range, £121, was still £32 above their ask, so the calculator's worst plausible case was a profit of +£61,271. The only losing outcome was the market maker's own mid turning out right, which would have cost £14.
+
+**The result.** The true price was **£153.28**. The buy made **+£180,498.24**, my biggest round by far, taking cash to **£523,222.11**.
+
+<p><img src="screenshots/round08_after_settlement.png" alt="Calculator after round 8: cash 523,222.11, back-off off; stock 8 BUY 2,808 at 89.00, true 153.28 against our 146.70, profit 180,498.24" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£146.70**; the true price was **£153.28**, an error of **4.29%**, comfortably inside the plausible range of £121 to £163.
+
+The true price came in above my prediction, the direction the two borderline extra terms in this dataset would have pushed it. Many teams on the tape bought in size this round, several at the same 2,808 limit, so the mistake was widely spotted. Machine Team took the other side of every one of those trades at £64 a share below the true price. It was the clearest example of the day of why I never wanted the seat.
 
 ## Result
 

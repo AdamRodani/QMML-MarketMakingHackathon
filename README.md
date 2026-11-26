@@ -139,6 +139,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 |---|---|---|---|---|---|---|
 | 1 | 1 | £718.25 / £718.26 | Sell 139 at £718.25 | £135.98 | +£80,935.53 | £180,935.53 |
 | 2 | 2 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £111.48 | +£53,323.38 | £234,258.91 |
+| 3 | 3 | £291.00 / £293.00 | Sell 10 at £291.00 | £292.22 | −£12.20 | £234,246.71 |
 
 ### Round 1: stock 1
 
@@ -181,6 +182,23 @@ I stayed out of the market-maker seat, as planned. This round shows why: the mar
 My prediction missed by £9.63, about 1.1 sizing errors and just above the top of the plausible range. That is the risk I had flagged on this stock, and why its sizing error was set wider than the model's own. Here the miss went in my favour. Stock 2 is not one of the back-off stocks, so sizes stayed at full strength.
 
 Others on the tape bought too, but mostly 10 to 100 shares; one bought 800. Sizing by the edge was what turned a correct direction into a large profit. After round 2 I was **2nd**.
+
+### Round 3: stock 3
+
+<p>
+  <img src="screenshots/round03_calculator.png" alt="Calculator page for round 3: market maker quote 291 / 293, order SELL 10 at 291.00 with a no-edge warning, matched" width="49%">
+  <img src="screenshots/round03_execution_tape.png" alt="Execution tape for round 3: settled at a true price of 292.22; Risk Without Return sold 10 at 291.00" width="40%">
+</p>
+
+**The quote.** For the first time, the market maker got it about right: **£291.00 / £293.00**, with my price of **£291.95** sitting inside their quote. Stock 3 has a curved formula and a decoy feature far outside its range. This market maker had evidently modelled the curve and ignored the decoy.
+
+**The trade.** With my price inside their quote there was no edge, so the rule calls for the minimum trade on the side my price leans. £291.95 was just below their mid of £292, so I sold **10 shares at £291.00**. Trading the minimum also avoided the site's random 10-share trade for anyone who doesn't trade, which could have landed on either side. The most at stake was about £69 in the worst plausible case.
+
+**The result.** The true price was **£292.22**, 27p from my prediction. The sale lost **£12.20**, leaving cash at **£234,246.71**.
+
+<p><img src="screenshots/round03_after_settlement.png" alt="Calculator after round 3: cash 234,246.71, back-off off; stock 3 SELL 10 at 291.00, true 292.22 against our 291.95, loss 12.20" width="50%"></p>
+
+Stock 3 is one of the three back-off stocks, and it landed well within its error, so sizes stayed at full strength for the rounds ahead. This is the other half of the strategy: when the market maker is right, there is nothing to win, so the job is to lose as little as possible and wait for the next mistake. A team that had tried to make this market would have competed with a sharp quote for a few pence a share. I was still **2nd** after round 3.
 
 ## Result
 

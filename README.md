@@ -143,6 +143,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 2 | 2 | £51 / £204 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £101.85 | £111.48 | 8.64% | +£53,323.38 | £234,258.91 |
 | 3 | 3 | £146 / £584 | £291.00 / £293.00 | Sell 10 at £291.00 | £291.95 | £292.22 | 0.09% | −£12.20 | £234,246.71 |
 | 4 | 4 | £35 / £138 | £68.90 / £69.20 | Sell 10 at £68.90 | £69.02 | £68.66 | 0.52% | +£2.40 | £234,249.11 |
+| 5 | 5 | £69 / £276 | £120.50 / £121.50 | Buy 1,927 at £121.50 | £137.78 | £138.48 | 0.51% | +£32,720.46 | £266,969.57 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -237,6 +238,29 @@ Stock 3 is one of the three back-off stocks, and it landed well within its error
 **Prediction against the truth.** I predicted **£69.02**; the true price was **£68.66**, an error of **0.52%**.
 
 Stock 4 is the last of the three back-off stocks, and all three (1, 3 and 4) landed within two sizing errors. That confirmed the models were working, so sizes stayed at full strength for the big rounds still to come. Two quiet rounds in a row cost me nothing, and I kept my place.
+
+### Round 5: stock 5
+
+<p>
+  <img src="screenshots/round05_calculator.png" alt="Calculator page for round 5: market maker quote 120.50 / 121.50, order BUY 1,927 at 121.50, matched" width="49%">
+  <img src="screenshots/round05_execution_tape.png" alt="Execution tape for round 5: settled at a true price of 138.48; Risk Without Return bought 1,927 from Optimal minds 2 at 121.50" width="40%">
+</p>
+
+**My quote.** I submitted **£69 / £276**, a spread of £207, far too wide to win the seat.
+
+**Their quote.** Optimal minds 2 made the market at **£120.50 / £121.50**, a £1 spread. My price was **£137.78**, with a plausible range of £133 to £138. The gap was smaller than the market makers' mistakes in rounds 1 and 2, but it was still well outside my error. Stock 5 has two traps: a rare sector with its own steep slope, and a blank in the test row that means "high". A quote near £120 is where a model lands if it misses both.
+
+**The trade.** My price was above their ask, so the rule says buy. The edge was £16.28 a share, about 3.3 sizing errors, which is well past the one sizing error needed for full size. I bought **1,927 shares at £121.50**, worth £234,131 and the most my cash allowed. Even the bottom of the plausible range, £133, was £11.50 above their ask. The calculator's worst plausible case was still a profit, +£2,505. The only way to lose was if the market maker's own mid turned out right, and then the loss was about £964.
+
+**The result.** The true price was **£138.48**. The buy made **+£32,720.46**, taking cash to **£266,969.57**.
+
+<p><img src="screenshots/round05_after_settlement.png" alt="Calculator after round 5: cash 266,969.57, back-off off; stock 5 BUY 1,927 at 121.50, true 138.48 against our 137.78, profit 32,720.46" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£137.78**; the true price was **£138.48**, an error of **0.51%**.
+
+The true price landed at the top of my plausible range, which says the blank in the test row really was the "blank means high" kind. Treating that blank as information, rather than filling it with an average, was worth about £5 a share here.
+
+The tape shows a crowd of buyers this time, several of them in size (800 to 1,500 shares), so more teams had spotted this mistake than in round 2. Sizing by the edge still made mine, at 1,927 shares, the largest trade in the part of the tape shown.
 
 ## Result
 

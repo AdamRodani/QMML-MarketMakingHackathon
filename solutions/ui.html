@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --ground: #E6ECE8; --paper: #FFFFFF; --ink: #12261F; --quiet: #4A5E57; --label: #33483F;
+  --line: #D3DDD7; --edge: #9DB0A7; --buy: #1746C7; --sell: #F08A24; --match: #0F7A4A; --wrong: #B3261E; --warn: #FFF0C7;
+  --text: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --figure: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.35 var(--text); font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--buy); outline-offset: 2px; }
+h1, h2, p, ol, dl, dd { margin: 0; }
+ol { list-style: none; padding: 0; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 32px; display: flex; flex-direction: column; gap: 12px; }
+.quiet { color: var(--quiet); font-size: 15px; }
+.figure { font-family: var(--figure); }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.top-left { display: flex; align-items: center; gap: 14px; }
+.top-right { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+.mode { border: 2px solid var(--ink); border-radius: 4px; padding: 2px 10px; font-weight: 600; font-size: 15px; }
+.mode.real { background: var(--ink); color: #FFFFFF; }
+.round { font: 600 26px/1 var(--figure); }
+.backoff-on { background: var(--ink); color: #FFFFFF; border-radius: 4px; padding: 2px 10px; font-weight: 600; font-size: 15px; }
+.cash { display: flex; align-items: baseline; gap: 10px; }
+.cash-figure { font: 700 40px/1 var(--figure); }
+
+/* stock strip */
+.stocks { display: flex; flex-wrap: wrap; gap: 8px; }
+.stock { min-width: 58px; height: 44px; padding: 0 10px; border: 2px solid var(--edge); border-radius: 4px; background: transparent; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.stock:hover { border-color: var(--ink); }
+.stock.done { border-color: transparent; background: var(--line); color: var(--label); }
+.stock[aria-current="true"] { border-color: var(--ink); background: var(--ink); color: #FFFFFF; min-width: 96px; }
+
+.banner { background: var(--wrong); color: #FFFFFF; border-radius: 4px; padding: 12px 16px; font-weight: 500; }
+
+/* the round */
+.columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.card { flex: 999 1 560px; min-width: 0; background: var(--paper); border-radius: 6px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 13px; }
+.result { background: var(--ground); border-radius: 4px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.result strong { font-weight: 600; }
+.stock-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.stock-head h1 { font: 700 34px/1 var(--figure); }
+.stock-head p { font-size: 17px; }
+.stock-head strong { font-weight: 600; }
+
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label, legend { font-size: 14px; font-weight: 500; color: var(--label); }
+legend { padding: 0; margin-bottom: 6px; }
+.field input { height: 52px; border: 2px solid var(--ink); border-radius: 4px; padding: 0 12px; background: var(--paper); font: 600 28px var(--figure); }
+#bid, #ask { width: 150px; }
+#back-shares { width: 120px; height: 48px; font-size: 26px; }
+#truth { width: 200px; height: 48px; font-size: 26px; }
+.field input:disabled { border-style: dashed; border-color: var(--edge); background: var(--ground); }
+.help { flex: 1 1 150px; margin-bottom: 4px; font-size: 15px; color: var(--quiet); }
+.help.error { color: var(--wrong); font-weight: 600; }
+.btn { height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 4px; background: transparent; font-weight: 600; font-size: 17px; }
+.btn.solid { background: var(--ink); color: #FFFFFF; }
+.btn.small { height: 44px; padding: 0 14px; font-size: 15px; }
+.btn:disabled { border-color: var(--edge); background: var(--ground); color: var(--quiet); border-style: dashed; }
+#show-order { height: 52px; }
+
+.strip { display: flex; align-items: flex-start; gap: 10px; border-radius: 4px; padding: 8px 14px; font-size: 15px; }
+.strip svg { flex: none; margin-top: 1px; }
+.strip.warn { background: var(--warn); }
+.strip.error { background: var(--wrong); color: #FFFFFF; font-weight: 500; }
+#notes { display: flex; flex-direction: column; gap: 8px; }
+#notes:empty { display: none; }
+
+/* the ticket: its whole colour is the side */
+.ticket { position: relative; overflow: hidden; border-radius: 6px; display: flex; flex-direction: column; animation: arrive 140ms ease-out; }
+.ticket.buy { background: var(--buy); color: #FFFFFF; }
+.ticket.sell { background: var(--sell); color: var(--ink); }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
+.ticket-main { padding: 14px 24px 10px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 28px; }
+.ticket-order { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
+.big { font: 700 clamp(64px, 7.6vw, 96px)/0.9 var(--figure); letter-spacing: 0.01em; }
+.unit { font-size: 20px; font-weight: 500; }
+.ticket-price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-bottom: 4px; margin-left: auto; text-align: right; }
+.ticket-price .at { font: 600 34px/1 var(--figure); }
+.ticket-price .value { font-size: 15px; line-height: 1.25; }
+.perf { position: relative; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.62); }
+.ticket.sell .perf { border-top-color: rgba(18, 38, 31, 0.55); }
+.perf::before, .perf::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); }
+.perf::before { left: -11px; }
+.perf::after { right: -11px; }
+.outcomes { padding: 12px 24px 13px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 8px 28px; }
+.outcome { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.outcome dt { font-size: 15px; }
+.outcome dd { font: 600 24px/1 var(--figure); white-space: nowrap; }
+.ticket-empty { border: 2px dashed var(--edge); border-radius: 6px; padding: 26px 24px; color: var(--quiet); }
+
+/* read-back */
+.seg { display: flex; }
+.seg button { height: 48px; min-width: 76px; border: 2px solid var(--ink); background: var(--paper); font-weight: 600; font-size: 18px; }
+.seg button:first-child { border-right: 0; border-radius: 4px 0 0 4px; }
+.seg button:last-child { border-radius: 0 4px 4px 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+fieldset:disabled .seg button { border-color: var(--edge); border-style: dashed; background: var(--ground); color: var(--quiet); }
+.status { flex: 1 1 240px; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; border-radius: 4px; padding: 8px 14px; font-weight: 600; font-size: 17px; }
+.status.waiting { background: var(--ground); color: var(--label); font-weight: 500; font-size: 15px; }
+.status.match { background: var(--match); color: #FFFFFF; }
+.status.mismatch { background: var(--wrong); color: #FFFFFF; }
+.status.kept { background: var(--warn); }
+.status .msg { flex: 1 1 200px; display: flex; align-items: flex-start; gap: 10px; }
+.status svg { flex: none; margin-top: 1px; }
+.status button { margin-left: auto; height: 36px; padding: 0 12px; border: 2px solid #FFFFFF; border-radius: 4px; background: transparent; color: #FFFFFF; font-weight: 600; font-size: 14px; }
+.settle { border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* rounds so far */
+.log { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.log h2 { margin-top: 4px; font: 600 24px/1 var(--figure); }
+#rounds { display: flex; flex-direction: column; gap: 8px; }
+#rounds li { background: var(--paper); border-radius: 6px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+#rounds .line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+#rounds .name { font-weight: 600; }
+.chip { border-radius: 3px; padding: 2px 9px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.chip.buy { background: var(--buy); color: #FFFFFF; }
+.chip.sell { background: var(--sell); color: var(--ink); }
+#rounds .pnl { font: 600 22px/1 var(--figure); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; background: var(--paper); border-radius: 6px; padding: 12px 14px; }
+.tool-form .field input { height: 44px; width: 170px; font-size: 22px; }
+.tool-form p { flex: 1 1 100%; font-size: 14px; color: var(--quiet); }
+#tool-error { color: var(--wrong); font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="top-left">
+    <span id="mode" class="mode"></span>
+    <span id="round" class="round"></span>
+  </div>
+  <div class="top-right">
+    <span id="cap" class="quiet" hidden></span>
+    <span id="backoff" class="quiet"></span>
+    <div class="cash"><span class="quiet">Cash</span><span id="cash" class="cash-figure"></span></div>
+  </div>
+</header>
+
+<nav id="stocks" class="stocks" aria-label="Stocks"></nav>
+
+<p id="down" class="banner" role="alert" hidden>The calculator is not answering. Check that the terminal running ui.py is still open. Your game is saved: running python3 solutions/live.py carries on from the same round.</p>
+
+<div class="columns">
+
+<main class="card">
+  <div id="result" class="result" role="status" hidden></div>
+
+  <div class="stock-head">
+    <h1 id="stock-name"></h1>
+    <p id="stock-price"></p>
+  </div>
+
+  <form id="quote-form" class="row" autocomplete="off">
+    <div class="field"><label for="bid">Their bid</label><input id="bid" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="ask">Their ask</label><input id="ask" type="text" inputmode="decimal" autocomplete="off"></div>
+    <button type="submit" id="show-order" class="btn solid">Show the order</button>
+    <p id="quote-help" class="help"></p>
+  </form>
+  <p id="quote-error" class="strip error" role="alert" hidden></p>
+
+  <div id="ticket-empty" class="ticket-empty">The order appears here once you enter their quote.</div>
+  <section id="ticket" class="ticket" aria-label="The order" aria-live="polite" hidden>
+    <div class="ticket-main">
+      <div class="ticket-order"><span id="t-side" class="big"></span><span id="t-shares" class="big"></span><span class="unit">shares</span></div>
+      <div class="ticket-price"><span id="t-price" class="at"></span><span id="t-value" class="value"></span><span id="t-most" class="value"></span></div>
+    </div>
+    <div class="perf" aria-hidden="true"></div>
+    <dl id="t-outcomes" class="outcomes"></dl>
+  </section>
+  <div id="notes"></div>
+
+  <fieldset id="back" class="row" disabled>
+    <legend>Type the order back as the site shows it</legend>
+    <div class="seg">
+      <button type="button" id="back-buy" aria-pressed="false">Buy</button>
+      <button type="button" id="back-sell" aria-pressed="false">Sell</button>
+    </div>
+    <div class="field"><label for="back-shares">Shares</label><input id="back-shares" type="text" inputmode="numeric" autocomplete="off"></div>
+    <p id="back-status" class="status waiting" role="status"></p>
+  </fieldset>
+
+  <form id="settle-form" class="row settle" autocomplete="off">
+    <div class="field"><label for="truth">True price, once the round settles</label><input id="truth" type="text" inputmode="decimal" autocomplete="off" disabled></div>
+    <button type="submit" id="settle-btn" class="btn solid" disabled>Settle round</button>
+    <p id="truth-help" class="help"></p>
+  </form>
+</main>
+
+<aside class="log" aria-label="Rounds so far">
+  <h2>Rounds so far</h2>
+  <p id="rounds-empty" class="quiet">No rounds yet. Cash starts at £100,000.</p>
+  <ol id="rounds"></ol>
+  <div class="tools">
+    <button type="button" id="undo" class="btn small">Undo last round</button>
+    <button type="button" id="open-cash" class="btn small" aria-expanded="false" aria-controls="cash-form">Correct the cash</button>
+    <button type="button" id="open-cap" class="btn small" aria-expanded="false" aria-controls="cap-form">Set a share cap</button>
+    <button type="button" id="open-reset" class="btn small" aria-expanded="false" aria-controls="reset-form">Start a new game</button>
+  </div>
+  <form id="cash-form" class="tool-form" autocomplete="off" hidden>
+    <div class="field"><label for="cash-input">Cash the site shows</label><input id="cash-input" type="text" inputmode="decimal"></div>
+    <button type="submit" class="btn small solid">Set the cash</button>
+  </form>
+  <form id="cap-form" class="tool-form" autocomplete="off" hidden>
+    <div class="field"><label for="cap-input">Most shares in one trade</label><input id="cap-input" type="text" inputmode="numeric"></div>
+    <button type="submit" class="btn small solid">Set the cap</button>
+    <p>Only if the site limits the shares in a trade. Enter 0 for no cap.</p>
+  </form>
+  <form id="reset-form" class="tool-form" autocomplete="off" hidden>
+    <div class="field"><label for="reset-input">Type RESET to wipe these rounds</label><input id="reset-input" type="text"></div>
+    <button type="submit" class="btn small solid">Start a new game</button>
+  </form>
+  <p id="tool-error" role="alert" hidden></p>
+</aside>
+
+</div>
+</div>
+
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+
+let S = null;          // the saved game, as the server reports it
+let stock = null;      // the stock on screen
+let D = null;          // the order for the quote on screen; null until their quote is entered
+let back = { side: null, kept: false };   // what has been typed back
+let farTruth = null;   // a far-off true price waiting to be typed a second time
+
+const CHECK = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l4.2 4.2L16.5 5.6"/></svg>';
+const SMALL_CHECK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5l3.2 3.2L12 3.6"/></svg>';
+const CROSS = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l10 10"/><path d="M15 5L5 15"/></svg>';
+const WARN = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l7.5 13h-15z"/><path d="M10 8.5v3.5"/><path d="M10 14.4v.1"/></svg>';
+
+// ---- small helpers ----------------------------------------------------------------------
+function money(x, dp = 2) { return "£" + x.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+function signed(x, dp = 2) { return (x < 0 ? "−" : "+") + money(Math.abs(x), dp); }
+function count(n) { return n.toLocaleString("en-GB"); }
+function word(side) { return side === "BUY" ? "Buy" : "Sell"; }
+function sentence(text) { return text.charAt(0).toUpperCase() + text.slice(1) + (/[.!?]$/.test(text) ? "" : "."); }
+function message(icon, text) { const m = el("span", "msg"); m.innerHTML = icon; m.appendChild(el("span", "", text)); return m; }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+async function api(path, body) {
+  const init = body === undefined
+    ? { headers: { "X-Token": TOKEN } }
+    : { method: "POST", headers: { "Content-Type": "application/json", "X-Token": TOKEN }, body: JSON.stringify(body) };
+  try {
+    const reply = await (await fetch(path, init)).json();
+    $("down").hidden = true;
+    return reply;
+  } catch (e) {
+    $("down").hidden = false;
+    return { ok: false, error: null };
+  }
+}
+
+// ---- what is on screen ---------------------------------------------------------------------
+function renderTop() {
+  $("mode").textContent = S.practice ? "Practice" : "Real game";
+  $("mode").className = S.practice ? "mode" : "mode real";
+  document.title = (S.practice ? "Practice" : "Real game") + " calculator";
+  $("round").textContent = S.next_stock === null ? "All ten rounds settled" : "Round " + (S.rounds.length + 1) + " of 10";
+  $("backoff").textContent = S.backoff ? "Back-off is on: every trade is halved" : "Back-off is off";
+  $("backoff").className = S.backoff ? "backoff-on" : "quiet";
+  $("cap").hidden = !S.share_cap;
+  $("cap").textContent = S.share_cap ? "Share cap " + count(S.share_cap) : "";
+  $("cash").textContent = money(S.cash);
+}
+
+function renderStocks() {
+  const nav = $("stocks");
+  nav.textContent = "";
+  for (const key of Object.keys(S.stocks)) {
+    const k = Number(key), done = S.done.includes(k);
+    const b = el("button", "stock" + (done ? " done" : ""));
+    b.type = "button";
+    if (done) {
+      b.disabled = true;
+      b.innerHTML = k + SMALL_CHECK;
+      b.setAttribute("aria-label", "Stock " + k + ", settled");
+    } else if (k === stock) {
+      b.textContent = "Stock " + k;
+      b.setAttribute("aria-current", "true");
+    } else {
+      b.textContent = k;
+      b.setAttribute("aria-label", "Stock " + k);
+      b.addEventListener("click", () => selectStock(k));
+    }
+    nav.appendChild(b);
+  }
+}
+
+function renderHead() {
+  const over = stock === null;
+  $("quote-form").hidden = over;
+  $("back").hidden = over;
+  $("settle-form").hidden = over;
+  $("ticket-empty").hidden = over || D !== null;
+  if (over) {
+    $("stock-name").textContent = "All ten rounds are settled";
+    $("stock-price").textContent = "Final cash " + money(S.cash) + ".";
+    return;
+  }
+  const p = S.stocks[stock];
+  $("stock-name").textContent = "Stock " + stock;
+  const line = $("stock-price");
+  line.textContent = "Our price ";
+  line.appendChild(el("strong", "", money(p.prediction)));
+  if (p.low < p.high) line.appendChild(el("span", "quiet", " and it could be anywhere from " + money(p.low, 0) + " to " + money(p.high, 0)));
+  $("quote-help").textContent = "You do not quote. If the site forces one, use " + money(p.wide_quote[0], 0) + " / " + money(p.wide_quote[1], 0) + ".";
+  $("settle-btn").textContent = "Settle round " + (S.rounds.length + 1);
+}
+
+function renderTicket() {
+  const t = $("ticket");
+  t.hidden = D === null;
+  $("ticket-empty").hidden = D !== null || stock === null;
+  $("notes").textContent = "";
+  if (D === null) return;
+  t.className = "ticket " + (D.side === "BUY" ? "buy" : "sell");
+  $("t-side").textContent = D.side;
+  $("t-shares").textContent = count(D.shares);
+  $("t-price").textContent = "at " + money(D.price);
+  $("t-value").textContent = "Value " + money(D.value, 0);
+  $("t-most").textContent = D.shares === D.max_shares ? "the most allowed" : "the most allowed is " + count(D.max_shares) + " shares";
+  const rows = [["If we are right", D.if_right]];
+  if (D.has_range) rows.push(["If the truth is " + money(D.near_end, 0), D.at_near_end]);
+  rows.push(["Worst plausible case", D.worst], ["If their mid is the truth", D.if_their_mid]);
+  const list = $("t-outcomes");
+  list.textContent = "";
+  for (const [label, value] of rows) {
+    const row = el("div", "outcome");
+    row.appendChild(el("dt", "", label));
+    row.appendChild(el("dd", "", signed(value, 0)));
+    list.appendChild(row);
+  }
+  for (const note of D.notes) {
+    const p = el("p", "strip warn");
+    p.innerHTML = WARN;
+    p.appendChild(el("span", "", sentence(note)));
+    $("notes").appendChild(p);
+  }
+}
+
+function typedShares() {
+  const text = $("back-shares").value.trim();
+  return /^\d[\d,]*$/.test(text) ? parseInt(text.replace(/,/g, ""), 10) : NaN;
+}
+
+function backState() {
+  if (D === null) return "off";
+  const n = typedShares();
+  if (!back.side || !(n >= 1)) return "waiting";
+  if (back.side === D.side && n === D.shares) return "match";
+  return back.kept ? "kept" : "mismatch";
+}
+
+function renderBack() {
+  const state = backState(), n = typedShares();
+  $("back").disabled = state === "off";
+  $("back-buy").setAttribute("aria-pressed", String(back.side === "BUY"));
+  $("back-sell").setAttribute("aria-pressed", String(back.side === "SELL"));
+  const status = $("back-status");
+  status.className = "status " + (state === "off" ? "waiting" : state);
+  status.hidden = state === "off";
+  status.textContent = "";
+  if (state === "waiting") {
+    status.textContent = "Press B or S, then type the shares.";
+  } else if (state === "match") {
+    status.appendChild(message(CHECK, "Match. Submit it on the site."));
+  } else if (state === "mismatch") {
+    status.appendChild(message(CROSS, "Does not match. The site has " + word(back.side) + " " + count(n) + ", the plan is " + word(D.side) + " " + count(D.shares) + ". Fix it on the site."));
+    const keep = el("button", "", "The site's order is final");
+    keep.type = "button";
+    keep.addEventListener("click", () => { back.kept = true; renderBack(); $("truth").focus(); });
+    status.appendChild(keep);
+  } else if (state === "kept") {
+    status.appendChild(el("span", "", "Recording " + word(back.side) + " " + count(n) + ", as the site has it."));
+  }
+  const open = state === "match" || state === "kept";
+  $("truth").disabled = !open;
+  $("settle-btn").disabled = !open;
+  const help = $("truth-help");
+  if (!help.classList.contains("error") || !open) {
+    help.className = "help";
+    help.textContent = open ? "Type it when the site shows it, then press Enter." : "Opens when the order matches.";
+  }
+}
+
+function renderLog() {
+  const list = $("rounds");
+  list.textContent = "";
+  $("rounds-empty").hidden = S.rounds.length > 0;
+  $("undo").disabled = S.rounds.length === 0;
+  for (const r of [...S.rounds].reverse()) {
+    const li = el("li");
+    const top = el("div", "line");
+    top.appendChild(el("span", "name", "Stock " + r.stock));
+    top.appendChild(el("span", "chip " + (r.side === "BUY" ? "buy" : "sell"), r.side + " " + count(r.shares) + " at " + money(r.price)));
+    const bottom = el("div", "line");
+    bottom.appendChild(el("span", "quiet", "True " + money(r.truth) + ", ours " + money(r.prediction)));
+    bottom.appendChild(el("span", "pnl", signed(r.pnl)));
+    li.appendChild(top);
+    li.appendChild(bottom);
+    list.appendChild(li);
+  }
+}
+
+function renderAll() { renderTop(); renderStocks(); renderHead(); renderTicket(); renderBack(); renderLog(); }
+
+// ---- moving through a round ------------------------------------------------------------------
+function dropOrder() {            // their quote changed, so the order on screen is no longer valid
+  D = null;
+  back = { side: null, kept: false };
+  farTruth = null;
+  $("back-shares").value = "";
+  $("truth").value = "";
+  $("truth-help").className = "help";
+  $("quote-error").hidden = true;
+  renderTicket();
+  renderBack();
+}
+
+function selectStock(k) {
+  stock = k;
+  $("bid").value = "";
+  $("ask").value = "";
+  dropOrder();
+  renderStocks();
+  renderHead();
+  if (k !== null) $("bid").focus();
+}
+
+function adopt(reply) {           // take the game as the server now has it
+  S = reply;
+  if (stock === null || S.done.includes(stock)) stock = S.next_stock;
+}
+
+async function refresh() {
+  const reply = await api("/api/state");
+  if (!reply.ok) return;
+  const before = stock;
+  adopt(reply);
+  if (stock !== before) selectStock(stock);
+  renderAll();
+}
+
+$("quote-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!$("bid").value.trim()) return $("bid").focus();
+  if (!$("ask").value.trim()) return $("ask").focus();
+  const reply = await api("/api/decide", { stock, bid: $("bid").value, ask: $("ask").value });
+  if (!reply.ok) {
+    dropOrder();
+    if (reply.error) { $("quote-error").textContent = reply.error; $("quote-error").hidden = false; }
+    return;
+  }
+  dropOrder();
+  D = reply.decision;
+  $("result").hidden = true;
+  renderTicket();
+  renderBack();
+  $("back-shares").focus();
+});
+for (const id of ["bid", "ask"]) $(id).addEventListener("input", () => { if (D !== null || !$("quote-error").hidden) dropOrder(); });
+
+function setSide(side) { back.side = side; back.kept = false; renderBack(); }
+$("back-buy").addEventListener("click", () => { setSide("BUY"); $("back-shares").focus(); });
+$("back-sell").addEventListener("click", () => { setSide("SELL"); $("back-shares").focus(); });
+$("back-shares").addEventListener("input", () => { back.kept = false; renderBack(); });
+$("back").addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key.toLowerCase();
+  if (key === "b" || key === "s") { event.preventDefault(); setSide(key === "b" ? "BUY" : "SELL"); $("back-shares").focus(); }
+  if (key === "enter" && event.target === $("back-shares")) { event.preventDefault(); if (!$("truth").disabled) $("truth").focus(); }
+});
+
+$("truth").addEventListener("input", () => { $("truth-help").className = "help"; renderBack(); });
+$("settle-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const state = backState();
+  if (state !== "match" && state !== "kept") return;
+  const truth = $("truth").value.trim();
+  if (!truth) return $("truth").focus();
+  const settled = stock;
+  const reply = await api("/api/settle", { stock, bid: D.bid, ask: D.ask, side: back.side, shares: typedShares(), truth, confirmed: farTruth !== null && farTruth === truth });
+  if (!reply.ok) {
+    if (reply.need_confirm) farTruth = truth;
+    if (reply.error) { $("truth-help").className = "help error"; $("truth-help").textContent = reply.error; }
+    return;
+  }
+  const r = reply.round;
+  S = reply;
+  const box = $("result");
+  box.textContent = "";
+  const first = el("p");
+  first.appendChild(el("strong", "", "Stock " + settled + " settled: " + (r.pnl < 0 ? "loss " : "profit ") + signed(r.pnl) + ". Cash is now " + money(S.cash) + "."));
+  box.appendChild(first);
+  box.appendChild(el("p", "", "The true price, " + money(r.truth) + ", was " + Math.abs(r.z).toFixed(1) + " sizing errors " + (r.z < 0 ? "below" : "above") + " ours. Check the site shows the same cash; if not, use Correct the cash."));
+  if (reply.backoff_triggered) box.appendChild(el("p", "", "Back-off is now on: two of stocks 1, 3 and 4 missed by more than 2 sizing errors. Every later trade is halved."));
+  box.hidden = false;
+  selectStock(S.next_stock);
+  renderAll();
+});
+
+// ---- the tools beside the log --------------------------------------------------------------
+function toolError(text) { $("tool-error").textContent = text || ""; $("tool-error").hidden = !text; }
+const FORMS = { "open-cash": ["cash-form", "cash-input"], "open-cap": ["cap-form", "cap-input"], "open-reset": ["reset-form", "reset-input"] };
+function closeTools() {
+  for (const [button, [form, input]] of Object.entries(FORMS)) { $(form).hidden = true; $(input).value = ""; $(button).setAttribute("aria-expanded", "false"); }
+  toolError("");
+}
+for (const [button, [form, input]] of Object.entries(FORMS)) {
+  $(button).addEventListener("click", () => {
+    const opening = $(form).hidden;
+    closeTools();
+    if (opening) { $(form).hidden = false; $(button).setAttribute("aria-expanded", "true"); $(input).focus(); }
+  });
+}
+async function tool(path, body) {
+  const reply = await api(path, body);
+  if (!reply.ok) { toolError(reply.error); return null; }
+  closeTools();
+  S = reply;
+  $("result").hidden = true;
+  return reply;
+}
+$("cash-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (await tool("/api/cash", { cash: $("cash-input").value })) { dropOrder(); renderAll(); }
+});
+$("cap-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (await tool("/api/share_cap", { cap: $("cap-input").value })) { dropOrder(); renderAll(); }
+});
+$("reset-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (await tool("/api/reset", { word: $("reset-input").value.trim() })) { selectStock(S.next_stock); renderAll(); }
+});
+let undoArmed = null;
+$("undo").addEventListener("click", async () => {
+  if (undoArmed === null) {         // ask once more before removing a round
+    const last = S.rounds[S.rounds.length - 1];
+    $("undo").textContent = "Undo stock " + last.stock + "? Press again";
+    undoArmed = setTimeout(() => { undoArmed = null; $("undo").textContent = "Undo last round"; }, 4000);
+    return;
+  }
+  clearTimeout(undoArmed);
+  undoArmed = null;
+  $("undo").textContent = "Undo last round";
+  const reply = await tool("/api/undo", {});
+  if (reply) { selectStock(reply.undone); renderAll(); }
+});
+
+window.addEventListener("focus", refresh);
+(async function start() {
+  const reply = await api("/api/state");
+  if (!reply.ok) return;
+  adopt(reply);
+  renderAll();
+  if (stock !== null) $("bid").focus();
+})();
+</script>
+</body>
+</html>

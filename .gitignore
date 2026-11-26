@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+solutions/game_state.json
+solutions/game_state.csv
+solutions/practice_state.json
+solutions/practice_state.csv

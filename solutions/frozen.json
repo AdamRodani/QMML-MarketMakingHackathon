@@ -1,0 +1,68 @@
+{
+ "frozen_on": "2026-11-21",
+ "predictions": {
+  "1": [
+   134.71,
+   3.0
+  ],
+  "2": [
+   101.85,
+   6.28
+  ],
+  "3": [
+   291.95,
+   2.99
+  ],
+  "4": [
+   69.02,
+   0.54
+  ],
+  "5": [
+   137.78,
+   4.95
+  ],
+  "6": [
+   905.7,
+   6.02
+  ],
+  "7": [
+   58.7,
+   2.69
+  ],
+  "8": [
+   146.7,
+   5.09
+  ],
+  "9": [
+   162.86,
+   2.99
+  ],
+  "10": [
+   573.4,
+   4.51
+  ]
+ },
+ "data": {
+  "Copy of export.csv": "6c54b57c42255911f0570a90b46149f6fe13ac6a476af15bf72f28abf6a7628e",
+  "stock_10_test.csv": "b2d98469d3aa0754cde5816fb354d7582807ede85ac1bc04175f729b7c59fb65",
+  "stock_10_train.csv": "7aa96ffb0f1047916e730919aa78a905209cbeb49983ccc3acbe5bae0a33e601",
+  "stock_1_test.csv": "8a80f56a0a5e3e585e0ad1c120a462ebb46567819e79c7f70c3d51916c4c1363",
+  "stock_1_train.csv": "a892ba0ed093fba64041dfa2bd91df040d21b49fd65eb16ae16eb05c80b0721c",
+  "stock_2_test.csv": "913ba7b7730668b28f531d566bafbbea13a1a9624d10bd9d678e5498e3100596",
+  "stock_2_train.csv": "2ba746790c8b99112b067ebc5149201f08aab865c3307328bc9fa6867c0da3e1",
+  "stock_3_test.csv": "0466612137e441235acabae78f527979475e2f1a57849f2bd58b219173be572f",
+  "stock_3_train.csv": "d40e95e9a24cdac2b5c25aa81d0b3d318c738bf9676e76610f6b72decc8e26c0",
+  "stock_4_test.csv": "0bd6a716ef5da0954c715ca0156506d867b18f781564dc4b539e33fff323967b",
+  "stock_4_train.csv": "3f6e6787ab2221d37b068dbf157087e33923cf260d54a88ba020455355b999f5",
+  "stock_5_test.csv": "47d151d2cf96136d976be4485752d6f72276ee00815cf4e04b1ef7ff4a645f18",
+  "stock_5_train.csv": "e365af2653f84a790e9c4f2fc35e3c1015b86f73b5dfc2879b4702c470dacabd",
+  "stock_6_test.csv": "23250db08632316e54d7a8f7bd0369d6ee61d7443fdf7630543acd9c7f393ecb",
+  "stock_6_train.csv": "8f3070b98d29776502c729477bcded2a991299bb4f30a29863c28d2e9682deba",
+  "stock_7_test.csv": "d769ba9b88938a7bc2994170229bdf47ae0d0dc1e21c2681bf1ef102af0b415f",
+  "stock_7_train.csv": "bc93691682a21b7bf716f22e51207a1bdafa8f06ab2c91417b298d4f8f6a9bf6",
+  "stock_8_test.csv": "2a8fe12b18c9925d73423f8404960cab582e52b9ee589aafbe3d38cc24743ebb",
+  "stock_8_train.csv": "bbb3ea71ca10ad84395cd05ae23cd1bca28ad0cc25bb312b952dbb9a133511a3",
+  "stock_9_test.csv": "fb11712dbccc381f0bb4002f0b0ab1a24ba659ec56d787d94d8515f932adae4b",
+  "stock_9_train.csv": "e37913c35544b9eeddd39ccbf1e98e321c3ce5b9d88254170bae1cb8d9f69c3d"
+ }
+}

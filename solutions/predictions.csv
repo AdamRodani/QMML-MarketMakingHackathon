@@ -1,0 +1,11 @@
+stock,prediction,sigma,low_68,high_68,low_95,high_95,notebook_recipe,notebook_rmse,note
+1,134.71,3.0,131.71,137.7,128.71,140.7,134.7,2.99,"No trap. Linear, clean, test row is ordinary. Error is irreducible noise."
+2,101.85,6.28,95.57,108.13,89.29,114.41,65.65,15.36,Six true features out of 100; test row is +-3.3 everywhere. Sparse model only. High risk: a looser Bayesian check gave 99.4 +- 8.6.
+3,291.95,2.99,288.97,294.94,285.98,297.93,287.86,5.75,Curved formula in x1..x5. Test x8 = 3.70 is out of range but x8 has no effect: decoy.
+4,69.02,0.54,68.48,69.56,67.94,70.1,63.49,0.4,"x7 leaks the price but is blank in the test row. Noise grows with x5^2; test x5 is near 0, so error is tiny."
+5,137.78,4.95,132.83,142.73,127.88,147.69,120.12,19.19,"Each sector has its own x1 slope (S10: about -14, 38 rows). Blank x3 means 'high x3': worth +5."
+6,905.7,6.02,899.68,911.72,893.66,917.75,563.18,78.11,"Parabola in x3 with the test row at the peak, inside a gap in the data. Trees say ~690. Model-form risk."
+7,58.7,2.69,56.0,61.39,51.11,66.29,198.5,795.04,"2% of training prices are x100 unit errors; fix them. Fat tails: 95% within ~8, 99% within ~15. Being short is dangerous if the revealed price can be x100."
+8,146.7,5.09,141.61,151.79,136.51,156.88,94.71,10.96,"Needs m1, m2 from 'Copy of export.csv' and the x2*x3 product (+35 at the test row). Product is ~3x beyond the training range: extrapolation risk."
+9,162.86,2.99,159.87,165.86,156.87,168.85,154.74,4.09,"Test is day 820, 91 days past the data. Trend + jump at day 600 + weekly pattern + a weight on x2 that grows over time. Extrapolation risk."
+10,573.4,4.51,568.89,577.91,564.38,582.42,540.21,30.2,"Full formula recovered. Use the ticker prefix, not the ticker. x25 hides a sine wave (period 6.4, height 12); the test row is at its peak. Boosting alone says ~560."

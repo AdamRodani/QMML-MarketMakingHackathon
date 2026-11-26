@@ -1,0 +1,140 @@
+# QMML Market Making Hackathon
+
+My entry for the QMML Market Making Hackathon (26 November 2026): ten prediction models, a trade-sizing calculator, and a record of every round.
+
+The plan in one line: work out what each stock is really worth, never become the market maker, and trade hard against the market maker whenever their quote is far from that value.
+
+## Contents
+
+- [The game](#the-game)
+- [Strategy](#strategy)
+- [The codebase](#the-codebase)
+- [The ten stocks](#the-ten-stocks)
+- [Running it](#running-it)
+- [Round by round](#round-by-round)
+- [Result](#result)
+
+## The game
+
+- Ten rounds, one stock per round. Every team starts with £100,000.
+- **Quote phase.** Each team may submit a sealed bid and ask. Quoting is optional.
+- The team with the tightest spread becomes the **market maker** for that round.
+- **Trade phase.** Every other team makes one trade against the market maker: buy at their ask or sell at their bid. A trade is at least 10 shares, and its value can be no more than your cash, capped at £250,000.
+- **Settlement.** The true price is revealed. Buyers make (true price − ask) per share, sellers make (bid − true price), and the market maker takes the other side of every trade.
+- Cash at or below zero means elimination.
+
+Each stock comes as a dataset: training rows with prices, and one test row without. The true price revealed at settlement is that test row's price. So the game is ten prediction problems, plus the question of how much to bet on each answer.
+
+## Strategy
+
+### Avoid the market-maker seat
+
+The market maker earns half the spread on each share traded with them, but risks every team's full stake times their own error, with no cap. To win the seat in a room of about 70 teams you need a spread narrower than the noise in the price itself. That is pence per share of reward for pounds per share of risk, and one wrong model means elimination.
+
+So I did not compete for the seat. Quoting is optional, so I submitted no quote. If the site had forced one, the fallback was a deliberately wide quote, bid at half my price and ask at double it, which cannot win.
+
+### Trade against a wrong market maker, and size by the edge
+
+Each dataset has a trap that the starter notebook and default models fall into, so the market maker is often far off. Trading against them is lopsided: a buy at their ask wins the size of their mistake if I am right, and loses only about their half-spread if they turn out to be right.
+
+| Where my price sits | Side | Size |
+|---|---|---|
+| Above their ask | Buy at the ask | (cash / price) × min(1, edge / sizing error) |
+| Below their bid | Sell at the bid | (cash / price) × min(1, edge / sizing error) |
+| Inside their quote | The side my price leans | the minimum 10 shares |
+
+- **Edge**: the gap between my price and the price I trade at.
+- **Sizing error**: roughly how far the true price can land from my price. It is set wider than the model's own error on stocks whose prediction depends on an assumption the data cannot check (2, 7, 8 and 9).
+- An edge of one sizing error or more means the full amount, up to the £250,000 limit.
+
+A simulation of a 70-team room found that full size beats a half-cash cap on every measure, including the bad days, because a buy against a wrong market maker risks so little.
+
+### Safety rules on top
+
+- **Loss limit**: no trade may lose more than 15% of cash, even if the true price is at the far end of that stock's plausible range and the noise goes two sizing errors against me.
+- **Back-off**: stocks 1, 3 and 4 are my surest prices. If the true price misses by more than two sizing errors on two of them, every later trade is halved.
+- **Stock 7**: 2% of its training prices are 100 times too large. A short could lose about £5,800 a share if the revealed price is one of those, so I only sell it for a very large edge.
+- **Read-back**: before submitting, I type the order back into the calculator. It must say Match.
+
+## The codebase
+
+```
+datasets/                  the organisers' data: stock_k_train.csv and stock_k_test.csv for k = 1..10,
+                           plus "Copy of export.csv" (two extra columns for stock 8, matched by uid)
+solutions/
+  common.py                shared helpers: loading, least squares with error bars, the notebook baseline
+  stock_01.py .. stock_10.py
+                           one model per stock; each file starts by explaining the trap in its dataset
+  run_all.py               runs all ten and writes predictions.csv
+  predictions.csv          the ten prices with 68% and 95% bands
+  live.py                  the trading calculator in the terminal, and the home of every rule
+  ui.py, ui.html           the same calculator as a local web page (standard library only, works offline)
+  ui_fonts/                the page's typefaces (SIL Open Font License)
+  preflight.py             six PASS/FAIL checks to run before round 1
+  frozen.json              fingerprints of the data files and the frozen predictions preflight checks against
+  stress_test.py           runs every model on synthetic data with a known answer
+  stress_test_results.csv  the results: bias and band coverage per stock
+  simulate_room.py         Monte Carlo of a 70-team room, used to choose the sizing rule
+  room_simulation_results.txt
+screenshots/               screenshots from the day, used below
+```
+
+### Models
+
+Every stock script returns a prediction, an honest error and a note. They are deliberately transparent, so each one reads as an explanation of its dataset rather than a black box. The methods used across them:
+
+- ordinary and weighted least squares, with a noise model where the noise depends on a feature
+- forward selection with BIC model averaging when there are many more features than signal
+- category × feature interactions, and a missing-not-at-random indicator
+- a robust fit with Student-t weights after repairing unit errors in the prices
+- a table join on uid to bring in a second file
+- a changepoint, weekly effects and a time-varying coefficient for a time series
+- a periodogram scan that found a hidden sine wave, and 2-D partial dependence to recover a formula term by term
+
+### How the predictions were checked
+
+- **Stress test**: each script was run hundreds of times on synthetic data built from a known formula. Every script came out unbiased, and its 68% and 95% bands held at roughly 68% and 95%.
+- **Independent rebuild**: a second, separate attempt from the raw data alone landed within £1 of all ten prices.
+- **Exhaustive search**: every dataset was scanned for hidden waves, two- and three-way products, row-order effects and uid patterns. Nothing beyond what the scripts use turned up on stocks 1 to 9.
+- **Room simulation**: 20,000 simulated games against a mix of notebook, gradient-boosting, sharp and erratic teams were used to choose the sizing rule.
+
+### The calculator
+
+`live.py` holds the rules. `ui.py` serves a page that calls it, so both give identical answers and save to the same file. Each round: type the market maker's bid and ask, and the order appears as a ticket, blue for buy and orange for sell, with what it makes if I am right, in the worst plausible case, and if the market maker is right. I type the order back as the site shows it, and the true-price box stays locked until it matches. After settlement I enter the true price, and it updates cash and applies the back-off rule.
+
+## The ten stocks
+
+| Stock | Trap | Prediction | Sizing error |
+|---|---|---|---|
+| 1 | None: a plain linear formula | £134.71 | 3.0 |
+| 2 | 140 rows, 100 correlated features; test row far outside the data | £101.85 | 8.6 |
+| 3 | A curved formula; a decoy feature at 3.7 when all others lie in 0 to 1 | £291.95 | 3.0 |
+| 4 | A leaked column that is blank in the test row; noise that depends on x5 | £69.02 | 0.6 |
+| 5 | Per-sector slopes, a rare sector, and a blank that means "high" | £137.78 | 5.0 |
+| 6 | The test row sits in a gap in the data, at the top of a parabola | £905.70 | 6.0 |
+| 7 | 2% of prices are 100 times too large; fat-tailed noise | £58.70 | 4.0 |
+| 8 | Two key columns live in a separate file; a product term far outside the data | £146.70 | 11 |
+| 9 | Trend, a jump, weekly effects and a growing coefficient, 91 days past the data | £162.86 | 4.0 |
+| 10 | 120,000 rows; a hidden wave, a staircase and switching terms | £573.40 | 4.5 |
+
+The opening comment of each `stock_XX.py` explains its dataset in full.
+
+## Running it
+
+Python 3.10 or later.
+
+```bash
+python3 -m pip install -r requirements.txt   # for the models; the calculator needs nothing extra
+python3 solutions/preflight.py               # ALL CLEAR means the data, models and calculator are as tested
+python3 solutions/ui.py                      # the calculator in the browser (add --practice for a rehearsal)
+python3 solutions/live.py                    # the same calculator in the terminal
+python3 solutions/run_all.py                 # rebuild predictions.csv from the data
+```
+
+## Round by round
+
+*Filled in round by round from the day's screenshots.*
+
+## Result
+
+*To follow.*

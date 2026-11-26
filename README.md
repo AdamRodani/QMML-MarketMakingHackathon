@@ -1,12 +1,12 @@
 # QMML Market Making Hackathon
 
-My entry for the QMML Market Making Hackathon (26 November 2026), which **won 1st place**: ten prediction models, a trade-sizing calculator, and a record of every round.
+My entry for the QMML Market Making Hackathon (26 November 2026), which **won 1st place out of 55 teams**, turning £100,000 into £524,338: ten prediction models, a trade-sizing calculator, and a record of every round.
 
 The plan in one line: work out what each stock is really worth, never become the market maker, and trade hard against the market maker whenever their quote is far from that value.
 
 > **The one rule I never broke: do not be the market maker.** Every round I submitted a deliberately wide quote, a bid at about half my price and an ask at about double it, so it could never be the tightest in the room. That is why my spread was so large. The money comes from trading against whoever does take the seat when they get the price wrong, and losing almost nothing when they get it right.
 >
-> **And the second rule: all or nothing.** I was a very risk-averse trader. When my model was confident the market maker was clearly wrong, I put my entire portfolio into the trade, as much as the game allowed (rounds 1, 2, 5 and 6). When it wasn't, I traded the minimum, buying or selling 10 shares (rounds 3, 4 and 7). I only bet big when I was sure.
+> **And the second rule: all or nothing.** I was a very risk-averse trader. When my model was confident the market maker was clearly wrong, I put my entire portfolio into the trade, as much as the game allowed (rounds 1, 2, 5, 6, 8 and 10). When it wasn't, I traded the minimum, buying or selling 10 shares (rounds 3, 4, 7 and 9). I only bet big when I was sure.
 
 ## Contents
 
@@ -159,6 +159,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 7 | 7 | £29 / £117 | £59.00 / £61.00 | Buy 10 at £61.00 | £58.70 | £57.32 | 2.41% | −£36.80 | £342,723.87 |
 | 8 | 8 | £73 / £293 | £88.99 / £89.00 | Buy 2,808 at £89.00 | £146.70 | £153.28 | 4.29% | +£180,498.24 | £523,222.11 |
 | 9 | 9 | £81 / £326 | £162.80 / £162.90 | Buy 10 at £162.90 | £162.86 | £159.54 | 2.08% | −£33.60 | £523,188.51 |
+| 10 | 10 | £287 / £1,147 | £564.95 / £564.96 | Buy 442 at £564.96 | £573.40 | £567.56 | 1.03% | +£1,149.20 | £524,337.71 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -381,6 +382,52 @@ After round 8 I was **1st**, and I stayed there to the end.
 
 This round is the whole strategy in miniature. The team chasing me took the market-maker seat with a 10p spread, and the room traded against them. I stayed out of the seat, traded the minimum, and lost £33.60.
 
+### Round 10: stock 10
+
+<p>
+  <img src="screenshots/round10_calculator.png" alt="Calculator page for round 10: market maker quote 564.95 / 564.96, order BUY 442 at 564.96, matched" width="49%">
+  <img src="screenshots/round10_execution_tape.png" alt="Execution tape for round 10: settled at a true price of 567.56; Risk Without Return bought 442 from The Automan Empire at 564.96" width="40%">
+</p>
+
+**My quote.** I submitted **£287 / £1,147**, a spread of £860, far too wide to win the seat.
+
+**Their quote.** The Automan Empire made the market at **£564.95 / £564.96**, a 1p spread. My price was **£573.40**. Stock 10 is the big messy dataset, 120,000 rows with a hidden wave and several switching terms. Their price was well above the room's likely numbers of £540 to £558, so they had found most of the structure, but not all of it.
+
+**The trade.** Going into the last round I was far enough ahead that the win was already secure. I traded by the same rule as every other round anyway. My price was above their ask by £8.44, about 1.9 sizing errors. Anything over one sizing error means full size, so I bought **442 shares at £564.96**, worth £249,712, the most the £250,000 limit allowed. The worst plausible case was a loss of about £256, against +£3,700 if my price was right.
+
+**The result.** The true price was **£567.56**, between their quote and my prediction. The buy made **+£1,149.20**, taking my final cash to **£524,337.71**.
+
+<p><img src="screenshots/round10_after_settlement.png" alt="Calculator after round 10: final cash 524,337.71, back-off never triggered; all ten rounds listed" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£573.40**; the true price was **£567.56**, an error of **1.03%**.
+
 ## Result
 
-*To follow.*
+**1st place out of 55 teams.** I started with £100,000 and finished with **£524,337.71**, a profit of **£424,338**, a return of 424%.
+
+<p>
+  <img src="screenshots/final_podium.png" alt="Final podium: 1st Risk Without Return +424,338; 2nd Out of Sample +400,543; 3rd Situational Unawareness +389,340" width="90%">
+</p>
+
+| Place | Team | Final portfolio | Profit | My lead (portfolio) | My lead (profit) |
+|---|---|---|---|---|---|
+| 1st | **Risk Without Return** (me) | £524,338 | +£424,338 | | |
+| 2nd | Out of Sample | £500,543 | +£400,543 | £23,795, 4.75% more | 5.94% more |
+| 3rd | Situational Unawareness | £489,340 | +£389,340 | £34,998, 7.15% more | 8.99% more |
+
+<p><img src="screenshots/final_leaderboard.png" alt="Final leaderboard of 55 teams ranked by portfolio value, with Risk Without Return 1st on 524,338" width="70%"></p>
+
+### Portfolio value through the game
+
+<p><img src="screenshots/final_portfolio_chart.png" alt="Portfolio value of the leading teams over the ten rounds; Risk Without Return is the blue line" width="45%"></p>
+
+I'm the **blue** line. Each step up is a round where a market maker got the price wrong and I traded at full size. The flat stretches are the rounds where they got it right and I traded 10 shares. The orange line is Out of Sample. Its two dips are the two times they gave ground: round 7, when a large buy on a fairly priced stock went the wrong way, and round 9, when they took the market-maker seat and the room traded against them.
+
+### Where the money came from
+
+- **Six full-size trades** against a clearly wrong market maker (rounds 1, 2, 5, 6, 8 and 10) made **+£424,418**. Round 8 alone made £180,498.
+- **Four minimum trades** when the market maker was about right (rounds 3, 4, 7 and 9) cost **£80 in total**.
+- **I was never the market maker.** Every round I submitted a quote far too wide to win the seat.
+- **The models held up.** My average prediction error across the ten stocks was 2.1%. The back-off rule never triggered, and no trade ever lost more than £37.
+
+In the end the winning margin came down to discipline as much as models. On the chart, Out of Sample's line tracks mine closely for most of the game. The gap opened in the two rounds where they took a big risk on a market that was already priced about right, while I traded the minimum and waited.

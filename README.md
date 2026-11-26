@@ -133,7 +133,30 @@ python3 solutions/run_all.py                 # rebuild predictions.csv from the 
 
 ## Round by round
 
-*Filled in round by round from the day's screenshots.*
+My team on the site was **Risk Without Return**. Each round below shows the calculator page and the site's execution tape.
+
+| Round | Stock | Market maker's quote | My trade | True price | Profit | Cash after |
+|---|---|---|---|---|---|---|
+| 1 | 1 | £718.25 / £718.26 | Sell 139 at £718.25 | £135.98 | +£80,935.53 | £180,935.53 |
+
+### Round 1: stock 1
+
+<p>
+  <img src="screenshots/round01_calculator.png" alt="Calculator page for round 1: market maker quote 718.25 / 718.26, order SELL 139 at 718.25, matched" width="49%">
+  <img src="screenshots/round01_execution_tape.png" alt="Execution tape for round 1: settled at a true price of 135.98; Risk Without Return sold 139 at 718.25" width="40%">
+</p>
+
+**The quote.** The market maker quoted **£718.25 / £718.26**, a spread of just 1p. They won the seat by being the tightest in the room, but their price was more than five times my prediction of **£134.71**. Stock 1 is the cleanest dataset in the set: a plain linear formula with noise of about £3, and a test row in the middle of the training data. So there was no doubt which side to be on.
+
+**The trade.** With my price far below their bid, the rule says sell, and with an edge of about £584 a share (roughly 195 sizing errors), at full size. I sold **139 shares at £718.25**, a sale worth £99,837 and the most my £100,000 allowed. The calculator flagged that the quote was 433% above my price, so I checked it against the screen before typing the order back and getting a Match.
+
+A short has no ceiling on its loss, so this is normally where to be careful. Here the market maker's own price was the worst case: even if the truth had sat at their mid, the trade lost about £1. If it landed anywhere near my model, it made about £80,000.
+
+**The result.** The true price came in at **£135.98**, £1.27 from my prediction and well inside its error. The sale made **+£80,935.53**, taking cash to **£180,935.53**.
+
+The tape shows several other teams made exactly the same trade, while a few sold only the minimum 10 shares and made about £5,800. After round 1 I was **joint 2nd**.
+
+I stayed out of the market-maker seat, as planned. This round shows why: the market maker took the other side of 40 trades at a price £582 too high.
 
 ## Result
 

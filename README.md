@@ -260,7 +260,7 @@ Stock 4 is the last of the three back-off stocks, and all three (1, 3 and 4) lan
 
 The true price landed at the top of my plausible range, which says the blank in the test row really was the "blank means high" kind. Treating that blank as information, rather than filling it with an average, was worth about £5 a share here.
 
-The tape shows a crowd of buyers this time, several of them in size (800 to 1,500 shares), so more teams had spotted this mistake than in round 2. Sizing by the edge still made mine, at 1,927 shares, the largest trade in the part of the tape shown.
+The tape shows a crowd of buyers this time, several of them in size (800 to 1,500 shares), so more teams had spotted this mistake than in round 2. Sizing by the edge still made mine, at 1,927 shares, the largest trade in the part of the tape shown. After round 5 I was still **2nd**.
 
 ## Result
 

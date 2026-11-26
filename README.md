@@ -4,6 +4,8 @@ My entry for the QMML Market Making Hackathon (26 November 2026): ten prediction
 
 The plan in one line: work out what each stock is really worth, never become the market maker, and trade hard against the market maker whenever their quote is far from that value.
 
+> **The one rule I never broke: do not be the market maker.** Every round I submitted a deliberately wide quote, a bid at about half my price and an ask at about double it, so it could never be the tightest in the room. That is why my spread was so large. The money comes from trading against whoever does take the seat when they get the price wrong, and losing almost nothing when they get it right.
+
 ## Contents
 
 - [The game](#the-game)
@@ -31,7 +33,7 @@ Each stock comes as a dataset: training rows with prices, and one test row witho
 
 The market maker earns half the spread on each share traded with them, but risks every team's full stake times their own error, with no cap. To win the seat in a room of about 70 teams you need a spread narrower than the noise in the price itself. That is pence per share of reward for pounds per share of risk, and one wrong model means elimination.
 
-So I did not compete for the seat. Quoting is optional, so I submitted no quote. If the site had forced one, the fallback was a deliberately wide quote, bid at half my price and ask at double it, which cannot win.
+So I never competed for the seat. Each round I submitted a deliberately wide quote, with a bid at about half my price and an ask at about double it (for stock 1, £67 / £269). A spread that wide can never be the tightest, so it can never win the seat, and the calculator printed it for each stock.
 
 ### Trade against a wrong market maker, and size by the edge
 
@@ -140,6 +142,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 1 | 1 | £718.25 / £718.26 | Sell 139 at £718.25 | £135.98 | +£80,935.53 | £180,935.53 |
 | 2 | 2 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £111.48 | +£53,323.38 | £234,258.91 |
 | 3 | 3 | £291.00 / £293.00 | Sell 10 at £291.00 | £292.22 | −£12.20 | £234,246.71 |
+| 4 | 4 | £68.90 / £69.20 | Sell 10 at £68.90 | £68.66 | +£2.40 | £234,249.11 |
 
 ### Round 1: stock 1
 
@@ -199,6 +202,18 @@ Others on the tape bought too, but mostly 10 to 100 shares; one bought 800. Sizi
 <p><img src="screenshots/round03_after_settlement.png" alt="Calculator after round 3: cash 234,246.71, back-off off; stock 3 SELL 10 at 291.00, true 292.22 against our 291.95, loss 12.20" width="50%"></p>
 
 Stock 3 is one of the three back-off stocks, and it landed well within its error, so sizes stayed at full strength for the rounds ahead. This is the other half of the strategy: when the market maker is right, there is nothing to win, so the job is to lose as little as possible and wait for the next mistake. A team that had tried to make this market would have competed with a sharp quote for a few pence a share. I was still **2nd** after round 3.
+
+### Round 4: stock 4
+
+<p><img src="screenshots/round04_execution_tape.png" alt="Execution tape for round 4: settled at a true price of 68.66; Risk Without Return sold 10 at 68.90" width="45%"></p>
+
+**The quote.** Another market maker who got it about right: trades went through at **£68.90** and **£69.20**, and my price of **£69.02** sat between the two. Stock 4's trap is a column that predicts the price almost perfectly in training but is blank in the test row. This market maker hadn't fallen for it.
+
+**The trade.** As in round 3, there was no edge, so I made the minimum trade on the side my price leaned. £69.02 was just below their mid, so I sold **10 shares at £68.90**.
+
+**The result.** The true price was **£68.66**, 36p from my prediction and well inside its error. The sale made **+£2.40**, taking cash to **£234,249.11**.
+
+Stock 4 is the last of the three back-off stocks, and all three (1, 3 and 4) landed within two sizing errors. That confirmed the models were working, so sizes stayed at full strength for the big rounds still to come. Two quiet rounds in a row cost me nothing, and I kept my place.
 
 ## Result
 

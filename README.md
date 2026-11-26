@@ -138,6 +138,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | Round | Stock | Market maker's quote | My trade | True price | Profit | Cash after |
 |---|---|---|---|---|---|---|
 | 1 | 1 | £718.25 / £718.26 | Sell 139 at £718.25 | £135.98 | +£80,935.53 | £180,935.53 |
+| 2 | 2 | £86.00 / £86.10 | Buy 2,101 at £86.10 | £111.48 | +£53,323.38 | £234,258.91 |
 
 ### Round 1: stock 1
 
@@ -161,6 +162,25 @@ The calculator's books matched the site: cash of £180,935.53, and back-off stil
 The tape shows several other teams made exactly the same trade, while a few sold only the minimum 10 shares and made about £5,800. After round 1 I was **joint 2nd**.
 
 I stayed out of the market-maker seat, as planned. This round shows why: the market maker took the other side of 40 trades at a price £582 too high.
+
+### Round 2: stock 2
+
+<p>
+  <img src="screenshots/round02_calculator.png" alt="Calculator page for round 2: market maker quote 86.00 / 86.10, order BUY 2,101 at 86.10, matched" width="49%">
+  <img src="screenshots/round02_execution_tape.png" alt="Execution tape for round 2: settled at a true price of 111.48; Risk Without Return bought 2,101 from Tick Tock Traders at 86.10" width="40%">
+</p>
+
+**The quote.** Tick Tock Traders made the market at **£86.00 / £86.10**, a 10p spread. My price was **£101.85**, with a plausible range of £95 to £102. Stock 2 is the hard one: 140 rows, 100 correlated features, and a test row far outside the training data, where models that spread weight across look-alike features land well short. The market maker's quote looked like one of those.
+
+**The trade.** My price was above their ask, so the rule says buy. The edge was £15.75 a share, about 1.8 sizing errors (stock 2's sizing error is set wide, at 8.6, because the prediction depends on the model holding far outside the data). Anything over one sizing error means full size, so I bought **2,101 shares at £86.10**, worth £180,896 and the most my cash allowed. Even the bottom of the plausible range, £95, was well above their ask. That left the worst plausible case at about −£7,700, against +£33,000 if my price was right.
+
+**The result.** The true price was **£111.48**, higher still than my prediction. The buy made **+£53,323.38**, taking cash to **£234,258.91**.
+
+<p><img src="screenshots/round02_after_settlement.png" alt="Calculator after round 2: cash 234,258.91, back-off off; stock 2 BUY 2,101 at 86.10, true 111.48 against our 101.85, profit 53,323.38" width="50%"></p>
+
+My prediction missed by £9.63, about 1.1 sizing errors and just above the top of the plausible range. That is the risk I had flagged on this stock, and why its sizing error was set wider than the model's own. Here the miss went in my favour. Stock 2 is not one of the back-off stocks, so sizes stayed at full strength.
+
+Others on the tape bought too, but mostly 10 to 100 shares; one bought 800. Sizing by the edge was what turned a correct direction into a large profit. After round 2 I was **2nd**.
 
 ## Result
 

@@ -158,6 +158,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 6 | 6 | £453 / £1,811 | £699.00 / £700.00 | Buy 357 at £700.00 | £905.70 | £912.30 | 0.72% | +£75,791.10 | £342,760.67 |
 | 7 | 7 | £29 / £117 | £59.00 / £61.00 | Buy 10 at £61.00 | £58.70 | £57.32 | 2.41% | −£36.80 | £342,723.87 |
 | 8 | 8 | £73 / £293 | £88.99 / £89.00 | Buy 2,808 at £89.00 | £146.70 | £153.28 | 4.29% | +£180,498.24 | £523,222.11 |
+| 9 | 9 | £81 / £326 | £162.80 / £162.90 | Buy 10 at £162.90 | £162.86 | £159.54 | 2.08% | −£33.60 | £523,188.51 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -354,6 +355,31 @@ This was the safest big trade of the day. The bottom of my plausible range, £12
 The true price came in above my prediction, the direction the two borderline extra terms in this dataset would have pushed it. Many teams on the tape bought in size this round, several at the same 2,808 limit, so the mistake was widely spotted. Machine Team took the other side of every one of those trades at £64 a share below the true price. It was the clearest example of the day of why I never wanted the seat.
 
 After round 8 I was **1st**, and I stayed there to the end.
+
+### Round 9: stock 9, and the second-place team takes the seat
+
+<p>
+  <img src="screenshots/round09_calculator.png" alt="Calculator page for round 9: market maker quote 162.80 / 162.90, order BUY 10 at 162.90 with a no-edge warning, matched" width="49%">
+  <img src="screenshots/round09_execution_tape.png" alt="Execution tape for round 9: settled at a true price of 159.54; Out of Sample is the market maker, Risk Without Return bought 10 from them at 162.90" width="40%">
+</p>
+
+**My quote.** I submitted **£81 / £326**, a spread of £245, far too wide to win the seat.
+
+**Their quote.** This round's market maker was **Out of Sample**, the team I had overtaken in round 7 and now in 2nd, about £5,000 behind me. They quoted **£162.80 / £162.90**, a spread of only 10p, tight enough to win the seat outright. My price of **£162.86** sat inside it.
+
+**Why they took the seat.** A team behind on the last rounds has to take more risk to catch up, and making the market is the biggest risk available: you trade against everyone at once. But a market maker who gets the price right earns only about half the spread, here 5p a share. Closing a £5,000 gap on 5p a share means tens of thousands of shares traded against you, and there weren't enough teams trading that much to supply it. Their real chance was the room trading the wrong way against a quote that was right.
+
+**The trade.** With my price inside their quote there was no edge, so I made the minimum trade on the side my price leaned. £162.86 was just above their mid, so I bought **10 shares at £162.90**. I was 1st, so this was not the round to take risk. A minimum trade meant that wherever the price landed, my cash would barely move, and Out of Sample could only catch me through other teams' trades.
+
+**The result.** The true price was **£159.54**, below their bid. My 10 shares lost **£33.60**, leaving cash at **£523,188.51**.
+
+<p><img src="screenshots/round09_after_settlement.png" alt="Calculator after round 9: cash 523,188.51, back-off off; stock 9 BUY 10 at 162.90, true 159.54 against our 162.86, loss 33.60" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£162.86**; the true price was **£159.54**, an error of **2.08%**, within this stock's plausible range of £157 to £163. Stock 9 is the time series that had to be carried 91 days past the end of the data, and the truth came in below the trend.
+
+**How the seat went for Out of Sample.** With the true price below their bid, every team that sold to them made money and they lost it. The tape shows them buying more than 4,800 shares at £162.80 from teams including Global South, Spread Capturers and Latent Alpha. On those trades alone they lost about £15,700. Taking the seat to catch up cost them ground instead, and I kept **1st**.
+
+This round is the whole strategy in miniature. The team chasing me took the market-maker seat with a 10p spread, and the room traded against them. I stayed out of the seat, traded the minimum, and lost £33.60.
 
 ## Result
 

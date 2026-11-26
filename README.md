@@ -144,6 +144,7 @@ My team on the site was **Risk Without Return**. Each round below shows the calc
 | 3 | 3 | £146 / £584 | £291.00 / £293.00 | Sell 10 at £291.00 | £291.95 | £292.22 | 0.09% | −£12.20 | £234,246.71 |
 | 4 | 4 | £35 / £138 | £68.90 / £69.20 | Sell 10 at £68.90 | £69.02 | £68.66 | 0.52% | +£2.40 | £234,249.11 |
 | 5 | 5 | £69 / £276 | £120.50 / £121.50 | Buy 1,927 at £121.50 | £137.78 | £138.48 | 0.51% | +£32,720.46 | £266,969.57 |
+| 6 | 6 | £453 / £1,811 | £699.00 / £700.00 | Buy 357 at £700.00 | £905.70 | £912.30 | 0.72% | +£75,791.10 | £342,760.67 |
 
 **My quote** is the bid and ask I submitted: about half and double my price, so it could never win the seat. **Error** is how far my prediction was from the true price, as a percentage of the true price.
 
@@ -261,6 +262,29 @@ Stock 4 is the last of the three back-off stocks, and all three (1, 3 and 4) lan
 The true price landed at the top of my plausible range, which says the blank in the test row really was the "blank means high" kind. Treating that blank as information, rather than filling it with an average, was worth about £5 a share here.
 
 The tape shows a crowd of buyers this time, several of them in size (800 to 1,500 shares), so more teams had spotted this mistake than in round 2. Sizing by the edge still made mine, at 1,927 shares, the largest trade in the part of the tape shown. After round 5 I was still **2nd**.
+
+### Round 6: stock 6
+
+<p>
+  <img src="screenshots/round06_calculator.png" alt="Calculator page for round 6: market maker quote 699.00 / 700.00, order BUY 357 at 700.00 with a warning that their price is inside the plausible range, matched" width="49%">
+  <img src="screenshots/round06_execution_tape.png" alt="Execution tape for round 6: settled at a true price of 912.30; Risk Without Return bought 357 from Vibes at 700.00" width="40%">
+</p>
+
+**My quote.** I submitted **£453 / £1,811**, a spread of £1,358, far too wide to win the seat.
+
+**Their quote.** Vibes made the market at **£699.00 / £700.00**, against my price of **£905.70**: a £206 gap, the biggest mistake since round 1. Stock 6 is the dataset where the test row sits in a gap in the training data, right at the top of a hill no training row reaches. Tree models cannot predict above prices they have seen, so they land at about £690. Vibes' quote looked exactly like that.
+
+**The trade.** My price was above their ask, so the rule says buy. The edge was £205.70 a share, about 34 sizing errors. For the first time, the cap that bound me was the game's £250,000 limit per trade rather than my cash (£266,970): I bought **357 shares at £700.00**, worth £249,900.
+
+The calculator flagged one thing: the bottom of my plausible range for stock 6 is £691, which is what the tree models say if the curve breaks inside the gap, and their price sat just above it. So the trade would win at my price and lose a little at the near end. The numbers made that an easy call. At my price it made about £73,000. At £691 it lost about £3,200, and in the worst plausible case about £7,500, under 3% of my cash. That was well inside the 15% loss limit, so it didn't cut the size.
+
+**The result.** The true price was **£912.30**. The buy made **+£75,791.10**, my biggest round after round 1, taking cash to **£342,760.67**.
+
+<p><img src="screenshots/round06_after_settlement.png" alt="Calculator after round 6: cash 342,760.67, back-off off; stock 6 BUY 357 at 700.00, true 912.30 against our 905.70, profit 75,791.10" width="50%"></p>
+
+**Prediction against the truth.** I predicted **£905.70**; the true price was **£912.30**, an error of **0.72%**.
+
+The curve held across the gap. The true price was at the top of the hill, a little above even the top of my plausible range, and nowhere near the £690 the tree models give. Many teams on the tape bought too, mostly 125 to 300 shares. Mine was the largest trade in the part of the tape shown. After round 6 I was still **2nd**.
 
 ## Result
 
